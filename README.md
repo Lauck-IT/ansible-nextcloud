@@ -1,17 +1,28 @@
-rbicker.nextcloud
+ansible-nextcloud
 =================
 
-* install Nextcloud on CentOS 7 and 8
-* tested for versions 14 - 20
-* install dependencies: nginx, php7.3, redis 5, mariadb
-* generate ssl cert (self signed) if nextcloud\_use\_https is true
+Fork of [rbicker.nextcloud](https://github.com/rbicker/ansible-nextcloud) with fixes for deployment on AlmaLinux 9 and 10 (and other EL 8+ derivatives).
+
+* install Nextcloud on EL 7, 8, 9 and 10 (focus: AlmaLinux 9/10)
+* install dependencies: nginx, PHP (Remi), redis, MariaDB (upstream MariaDB repo)
+* generate a self-signed ssl cert if `nextcloud_ssl_gen` is true
 * follow best practices, performance tuning
 * Nextcloud's updater.phar can be used to update the instance to the latest version
+* database migrations (indices, bigint, mimetypes, repair) run on install and update
 
 Requirements
 ------------
 
-* currently only tested on centos 7.3 - 8.2
+* AlmaLinux 9 / 10 (EL 7 and 8 are legacy and not actively tested)
+* Ansible >= 2.16 with the `community.general` collection (`dnf_config_manager`)
+* nginx listens with TLS 1.3 only: provide a certificate or set `nextcloud_ssl_gen: true`
+
+Notes
+-----
+
+* nginx serves Nextcloud over HTTPS only (TLS 1.3); `nextcloud_http_port` serves a redirect to HTTPS.
+* On EL 9+ with `nextcloud_manage_yum_repos` the role installs `php-pecl-redis6` (override with `nextcloud_php_redis_package`).
+* `php-imap` comes from Remi; check it exists for your PHP stream.
 
 Role Variables
 --------------
@@ -22,11 +33,11 @@ mysql_root_pw_modify: true # set to false if you do NOT want to modify the mysql
 mysql_root_pw: secret # root password for mysql
 nextcloud_repo_url: https://download.nextcloud.com/server/releases # where to get the nextcloud archive
 nextcloud_version: latest-18 # version to install, choose any from https://download.nextcloud.com/server/releases/ without the file extension (default: latest)
-php_version: "7.4" # PHP version to install (default: "7.3")
-mariadb_version: "10.4" # MariaDB version to install (default: "10.4")
+php_version: "8.0" # PHP version to install (default: "8.0")
+mariadb_version: "10.11" # MariaDB version to install (default: "10.11")
 nextcloud_ssl_cert: /etc/nginx/nextcloud.crt # ssl cert path
 nextcloud_ssl_key: /etc/nginx/nextcloud.key # ssl key path
-nextcloud_ssl_gen: false # set to true if you do NOT want role to handle ssl cert generation (then you must provide nextcloud_ssl_* configured files)
+nextcloud_ssl_gen: false # set to true to let the role generate a self-signed cert (otherwise provide nextcloud_ssl_* files)
 nextcloud_ssl_subject: '/C=CH/ST=Lucerne/L=Lucerne/CN={{ nextcloud_domain }}' # subject for self-signed ssl cert generation
 nextcloud_web_root: /var/www/nextcloud # web root
 nextcloud_data_root: '/nextcloud/data'

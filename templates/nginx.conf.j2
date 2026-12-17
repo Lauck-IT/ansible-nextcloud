@@ -9,6 +9,12 @@ map $arg_v $asset_immutable {
 }
 
 server {
+    listen {{ nextcloud_http_port }};
+    server_name {{ nextcloud_domain }};
+    return 301 https://$host{% if nextcloud_https_port|int != 443 %}:{{ nextcloud_https_port }}{% endif %}$request_uri;
+}
+
+server {
     listen {{ nextcloud_https_port }} ssl http2;
     server_name {{ nextcloud_domain }};
 

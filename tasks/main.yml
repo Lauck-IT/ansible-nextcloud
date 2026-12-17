@@ -127,7 +127,7 @@
       - php-ldap
       - php-imap
       - php-pecl-apcu
-      - "php-pecl-redis{% if nextcloud_manage_yum_repos %}5{% endif %}"
+      - "{{ nextcloud_php_redis_package }}"
       - php-pecl-imagick
       - php-pecl-zip
       - php-process # posix
