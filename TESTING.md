@@ -26,7 +26,7 @@ sudo dnf install -y python3 python3-pip git
 python3 -m venv ~/molecule-venv
 source ~/molecule-venv/bin/activate
 pip install --upgrade pip
-pip install "molecule[docker]" ansible-core ansible-lint yamllint pytest pytest-testinfra
+pip install molecule "molecule-plugins[docker]" ansible-core ansible-lint yamllint pytest pytest-testinfra
 ```
 
 Check the install:
@@ -88,6 +88,7 @@ The role is configured for the test in [molecule/default/converge.yml](molecule/
 | Problem | Fix |
 | --- | --- |
 | `permission denied` on the Docker socket | Your user is not in the `docker` group, or you did not log in again after adding it. |
+| `Failed to find driver docker` | Install the Docker driver: `pip install molecule molecule-plugins[docker]`. Verify Docker itself with `docker info` and the plugin with `molecule drivers`. |
 | systemd does not start in the container | The containers mount `/sys/fs/cgroup` read-only and use `/sbin/init`. On cgroup v2 hosts you may need to add `privileged: true` or `cgroupns_mode: host` to the platform in `molecule.yml`. |
 | `role 'rbicker.nextcloud' not found` | The checkout directory is not named `rbicker.nextcloud` (see step 2). |
 | `lint` is ignored / `Invalid keys` error | The `lint:` section in `molecule.yml` is only used by Molecule < 3. With newer versions run `yamllint .` and `ansible-lint` manually. |
