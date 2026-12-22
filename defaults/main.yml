@@ -3,9 +3,9 @@
 
 mysql_root_pw_modify: true
 mysql_root_pw: secret
-php_version: "8.0"
+php_version: "8.5"
 nextcloud_repo_url: https://download.nextcloud.com/server/releases
-nextcloud_version: latest
+nextcloud_version: latest-35
 nextcloud_domain: nextcloud.example.com
 nextcloud_trusted_domains: ["localhost", "{{ nextcloud_domain }}"]
 nextcloud_ssl_cert: /etc/nginx/nextcloud.crt
@@ -31,5 +31,5 @@ nextcloud_php_session_save_path: /var/lib/php/nextcloud/session
 nextcloud_php_soap_wsdl_cache_dir: /var/lib/php/nextcloud/wsdlcache
 nextcloud_php_opcache_file_cache: /var/lib/php/nextcloud/opcache
 nextcloud_php_opcache_interned_strings_buffer: 8
-mariadb_version: "10.11"
+mariadb_version: "11.8"
 nextcloud_php_redis_package: "{{ 'php-pecl-redis6' if ansible_facts.distribution_major_version|int >= 9 and nextcloud_manage_yum_repos else ('php-pecl-redis5' if nextcloud_manage_yum_repos else 'php-pecl-redis') }}"

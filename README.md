@@ -14,7 +14,7 @@ Requirements
 ------------
 
 * AlmaLinux 9 / 10 (EL 7 and 8 are legacy and not actively tested)
-* Ansible >= 2.16 with the `community.general` collection (`dnf_config_manager`)
+* Ansible >= 2.16 with the `community.general` collection (`dnf_config_manager`) and the `community.mysql` collection (`mysql_db`, `mysql_user`)
 * nginx listens with TLS 1.3 only: provide a certificate or set `nextcloud_ssl_gen: true`
 
 Notes
